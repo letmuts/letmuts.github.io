@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" >
+
+<meta name="generator" content="Gridea Pro 1.2.1">
+<title>A股交易的日内择时 | Letmut</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+<link rel="shortcut icon" href="/favicon.ico?v=1798082998">
+<link rel="stylesheet" href="/styles/main.css">
+
+
+
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+
+
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+  <meta name="description" content="前言 我个人习惯于基于日线而并非分时线进行是否交易的决策，但在具体的买入卖出的时间上，我认为日线或者日线的形态本身并不足以为我下单的时间提供足够的参考，所以就有了这篇文章。 本文旨在明确以下问题： 日内最低点大概率在哪里 受到A股T+1交易制度及各时段交易规则以及当日行情、情绪等因素的影响，日内分时线的波动有没有什么规律。 尝试从市场行为和博弈的角度解释这种&amp;hellip;">
+<meta name="keywords" content="个人博客">
+<link rel="canonical" href="https://letmuts.github.io/post/FMUCNa/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A股交易的日内择时","url":"https://letmuts.github.io/post/FMUCNa/","description":"前言 我个人习惯于基于日线而并非分时线进行是否交易的决策，但在具体的买入卖出的时间上，我认为日线或者日线的形态本身并不足以为我下单的时间提供足够的参考，所以就有了这篇文章。 本文旨在明确以下问题： 日内最低点大概率在哪里 受到A股T+1交易制度及各时段交易规则以及当日行情、情绪等因素的影响，日内分时线的波动有没有什么规律。 尝试从市场行为和博弈的角度解释这种\u0026hellip;","datePublished":"2026-11-22T23:34:02+08:00","dateModified":"2026-12-21T13:28:08+08:00","author":{"@type":"Person","name":"Letmut"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"Letmut"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://letmuts.github.io","name":"Letmut","position":1},{"@type":"ListItem","item":"https://letmuts.github.io/post/FMUCNa/","name":"A股交易的日内择时","position":2}]}</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wmh9rbripm");
+</script>
+</head>
+  <body>
+    <div id="app" class="main">
+
+      <div class="sidebar" :class="{ 'full-height': menuVisible }">
+  <div class="top-container" data-aos="fade-right">
+    <div class="top-header-container">
+      <a class="site-title-container" href="/">
+        <img src="/images/avatar.png?v=1798082998" class="site-logo">
+        <h1 class="site-title">Letmut</h1>
+      </a>
+      <div class="menu-btn" @click="menuVisible = !menuVisible">
+        <div class="line"></div>
+      </div>
+    </div>
+    <div>
+      
+        
+          <a href="/" class="site-nav">
+            首页
+          </a>
+        
+      
+        
+          <a href="/memos" class="site-nav">
+            闪念
+          </a>
+        
+      
+        
+          <a href="/archives" class="site-nav">
+            归档
+          </a>
+        
+      
+        
+          <a href="/tags" class="site-nav">
+            标签
+          </a>
+        
+      
+        
+          <a href="/links" class="site-nav">
+            友链
+          </a>
+        
+      
+        
+          <a href="null" class="site-nav" target="_blank">
+            程序文档
+          </a>
+        
+      
+        
+          <a href="/post/about" class="site-nav">
+            关于
+          </a>
+        
+      
+    </div>
+  </div>
+  <div class="bottom-container" data-aos="flip-up" data-aos-offset="0">
+    <div class="social-container">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+    <div class="site-description">
+      Welcome to My Blog
+    </div>
+    <div class="site-footer">
+      Powered by Gridea Pro | <a class="rss" href="/feed.xml" target="_blank">RSS</a>
+    </div>
+  </div>
+</div>
+
+
+      <div class="main-container">
+        <div class="content-container" data-aos="fade-up">
+          <div class="post-detail">
+            <h2 class="post-title">A股交易的日内择时</h2>
+            <div class="post-date">2026-11-22</div>
+            
+            <div class="post-content" v-pre>
+              <h2 id="heading">前言</h2>
+<p>我个人习惯于基于日线而并非分时线进行是否交易的决策，但在具体的买入卖出的时间上，我认为日线或者日线的形态本身并不足以为我下单的时间提供足够的参考，所以就有了这篇文章。</p>
+<p>本文旨在明确以下问题：</p>
+<ul>
+<li>
+<p>日内最低点大概率在哪里</p>
+</li>
+<li>
+<p>受到A股T+1交易制度及各时段交易规则以及当日行情、情绪等因素的影响，日内分时线的波动有没有什么规律。</p>
+</li>
+<li>
+<p>尝试从市场行为和博弈的角度解释这种波动规律，而不是简单套用“老经验”，为日内做T提供更具有逻辑的参考。当然，日内做t所依赖的日内波动行情的机制很复杂，光靠本篇文章的“交易择时”视角来分析是不够的。</p>
+</li>
+</ul>
+<br>
+<p>声明：本文为ai创作，所依赖的材料截止到2026年7月底，部分数据可能存在幻觉，请根据市场实际情况灵活参考。具体事实以“参考文章”为准。</p>
+<br>
+<h2 id="heading-1">一、各时段交易规则概览</h2>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>时间</th>
+<th>规则要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开盘集合竞价</td>
+<td>9:15—9:25</td>
+<td>9:15-9:20可挂单可撤单；9:20-9:25只可申报不可撤单；9:25统一撮合生成开盘价</td>
+</tr>
+<tr>
+<td>盘中连续竞价</td>
+<td>9:30—11:30、13:00—14:57</td>
+<td>价格优先、时间优先逐笔撮合；全天流动性最高</td>
+</tr>
+<tr>
+<td>收盘集合竞价</td>
+<td>14:57—15:00</td>
+<td>只可申报不可撤单；统一撮合生成收盘价</td>
+</tr>
+<tr>
+<td>盘后固定价格交易</td>
+<td>15:05—15:30</td>
+<td>以当日收盘价为唯一成交价，按时间优先撮合</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：A股实行T+1交易制度，当日买入的股票需下一交易日才能卖出。另外，在14:57—15:00申报的交易好像是不能在15:05—15:30撤单的。</p>
+</blockquote>
+<br>
+<h2 id="heading-2">二、各时段优缺点对比</h2>
+<br>
+<h3 id="1-915925">1. 开盘集合竞价（9:15—9:25）</h3>
+<ul>
+<li>优点：可提前布局，捕捉开盘价机会；9:20前可撤单，有一定灵活性</li>
+<li>缺点：9:20后不可撤单；开盘价存在不确定性；适合对当日行情有明确判断的投资者</li>
+</ul>
+<br>
+<h3 id="2-9301457">2. 盘中连续竞价（9:30—14:57）</h3>
+<ul>
+<li>优点：流动性最高，可随时根据行情调整；价格实时波动，短线操作空间大</li>
+<li>缺点：需要持续盯盘；盘中波动大，容易受情绪影响追涨杀跌</li>
+</ul>
+<br>
+<h3 id="3-14571500">3. 收盘集合竞价（14:57—15:00）</h3>
+<ul>
+<li>优点：决定当日收盘价，对次日开盘有指引意义</li>
+<li>缺点：不可撤单，挂错无法纠正；价格存在不确定性</li>
+</ul>
+<br>
+<h3 id="4-15051530">4. 盘后固定价格交易（15:05—15:30）</h3>
+<ul>
+<li>优点：按收盘价成交，价格确定性强；适合上班族、定投族；大额调仓不冲击盘中股价</li>
+<li>缺点：无法博弈价格波动；15:00-15:05为系统切换期，无法操作</li>
+</ul>
+<br>
+<h3 id="heading-3">如何选择？</h3>
+<br>
+<h3 id="heading-4">适合盘中交易（连续竞价）的情况：</h3>
+<ul>
+<li>短线交易、做T操作</li>
+<li>需要根据实时行情灵活调整</li>
+<li>对流动性要求高，希望快速成交</li>
+</ul>
+<h3 id="heading-5">适合集合竞价的情况：</h3>
+<ul>
+<li>开盘集合竞价：对当日行情有明确预判，希望以开盘价成交</li>
+<li>收盘集合竞价：希望按收盘价成交，但需接受不可撤单的风险</li>
+</ul>
+<h3 id="heading-6">适合盘后固定价格交易的情况：</h3>
+<ul>
+<li>上班族无法盯盘</li>
+<li>定期定投，希望按收盘价稳定买入</li>
+<li>长线止盈减仓</li>
+<li>大额调仓，避免冲击盘中价格</li>
+</ul>
+<h3 id="heading-7">注意事项</h3>
+<br>
+<h3 id="1-1457">1. 重要操作尽量在14:57前完成</h3>
+<p>收盘集合竞价阶段不可撤单，价格也存在不确定性。想要确保成交或调整仓位，尽量在连续竞价阶段操作。</p>
+<h3 id="2-">2. 盘后交易提前挂单</h3>
+<p>盘后固定价格交易的申报可在盘中提前提交。沪市9:30起可申报，深市9:15起可申报。如果15:00后才挂单，需注意账户资金是否被自动理财扫走。</p>
+<h3 id="3-">3. 警惕券商自动理财的”撞车”</h3>
+<p>部分券商的保证金理财产品会在15:00—15:30自动划转资金。如果你打算参与盘后交易，建议15:00前提交盘后申报，或预留足够资金，或临时关闭自动扫单功能。</p>
+<h3 id="4-">4. 盘中看盘技巧</h3>
+<ul>
+<li>关注量比指标，集合竞价时量比大幅放大且股价上涨，可能是积极信号</li>
+<li>早盘10:30前往往是情绪波动较大的时段，可能出现机会</li>
+<li>制定交易计划并严格执行，不被盘中波动干扰</li>
+</ul>
+<h3 id="heading-8">尾盘异动需谨慎判断</h3>
+<p>新规后，机构大额调仓转移到了盘后固定价格交易，尾盘三分钟的异动真实性下降，不能单纯靠尾盘脉冲判断主力动向。</p>
+<h2 id="heading-9">三、对于交易的日内择时的不同观点</h2>
+<p>关于日内择时，交易者们的观点差异很大，但核心共识是：开盘和收盘时段是最关键的博弈区域。不同流派的交易者，由于投资周期、交易逻辑和风险偏好的不同，对“何时是最佳交易时间”这一问题的回答也大相径庭。</p>
+<p>我把各时段的核心特征和常见策略整理成了一张表，这样看起来会更清楚：</p>
+<table>
+<thead>
+<tr>
+<th>交易时段</th>
+<th>市场特征</th>
+<th>主流观点与策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开盘集合竞价 &amp; 开盘后30分钟 (9:15 - 10:00)</td>
+<td>- 隔夜信息集中释放，情绪最亢奋 - 成交量占全天20%-30% - 波动率占全天约42%，是“黄金半小时” - 易出现跳空缺口</td>
+<td>- 短线交易者：利用高波动捕捉趋势或快进快出 - 趋势跟踪者：利用开盘突破信号捕捉当日方向 - 部分机构观点：将交易集中在开盘后5分钟内完成</td>
+</tr>
+<tr>
+<td>盘中时段 (10:00 - 14:30)</td>
+<td>- 流动性相对稳定，走势趋于平缓 - 存在“微窗口”，如11:00-11:30和13:30-14:00 - 量化资金调仓易引发短暂价格波动</td>
+<td>- 短线交易者：关注“微窗口”的短线套利机会 - AI量化模型：在午盘时段（11:30-14:00） 预测收益较高 - 多数普通投资者：此阶段市场噪音较多，趋势不明，适合观望</td>
+</tr>
+<tr>
+<td>收盘前30分钟 (14:30 - 15:00)</td>
+<td>- 机构调仓与散户平仓叠加 - 波动率再次显著上升，易出现异动 - 尾盘15分钟成交量占比达18% - 可能出现趋势反转信号</td>
+<td>- 短线交易者：捕捉尾盘异动，进行短线套利 - 波段交易者：收盘前建仓，规避隔夜不确定性 - AI量化模型：14:00-15:00交易胜率最高</td>
+</tr>
+<tr>
+<td>盘后固定价格交易 (15:05 - 15:30)</td>
+<td>- 全市场新规，以当日收盘价成交 - “无波动交易窗口” - 不可撤单</td>
+<td>- 上班族/定投族：从容决策，避免尾盘匆忙操作 - 长期投资者：按收盘价执行定投或调仓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="heading-10">不同交易者群体的具体观点</h3>
+<h3 id="1-">1. 短线与超短线交易者：追逐波动，聚焦首尾</h3>
+<p>这类交易者认为，利润来源于价格的短期波动，因此必须选择流动性好、波动性高的时段。</p>
+<ul>
+<li>开盘“黄金半小时” (9:30-10:00)：这是绝对的焦点。市场经过一夜的沉淀，多空力量在开盘时充分展现。强势股可能因利好快速冲高，弱势股可能因利空大幅低开，为短线交易提供了丰富的价差机会。有观点甚至建议，交易应尽量集中在开盘后的前五分钟内完成。</li>
+<li>尾盘“异动时刻” (14:30-15:00)：这是全天第二个关键窗口。机构为了“美化”收盘净值或调整仓位，散户为了规避隔夜风险，都会在此阶段进行操作，导致价格容易出现异常波动。一些交易者会利用尾盘的急跌进行低吸，博弈次日的反弹。</li>
+</ul>
+<h3 id="2-ai">2. 量化与AI模型派：数据驱动，寻找统计规律</h3>
+<p>量化交易者不依赖主观判断，而是通过海量数据回测，寻找统计上显著有效的交易时点。</p>
+<p>午盘时段收益高：有研究显示，AI模型在午盘时段（11:30-14:00） 预测的收益相对较高。</p>
+<p>尾盘时段胜率高：强化学习模型在14:00-15:00的交易胜率最高。</p>
+<ul>
+<li>捕捉“微窗口”：量化模型也会关注一些特定的“微窗口”，例如11:00-11:30和13:30-14:00，认为此时量化资金的调仓行为会引发短暂的价格非效率波动，从而创造套利机会。</li>
+</ul>
+<h3 id="3--1">3. 机构与学术研究：关注结构性差异</h3>
+<p>这类观点更偏向于从市场微观结构和风险定价的角度进行分析。</p>
+<p>A股“隔夜负收益”之谜：研究指出，A股市场存在“隔夜负收益”现象，即持有股票过夜的平均收益在统计上显著为负，这与全球其他市场不同。这意味着，单纯博取隔夜上涨的策略在A股可能并不划算。</p>
+<ul>
+<li>开盘做空预测能力更强：学术研究发现，在开盘时段进行的做空交易，对未来股价下跌的预测能力显著强于收盘时段。这说明开盘时段的信息效率更高，知情交易者更倾向于在这个时段行动。</li>
+</ul>
+<h3 id="4--1">4. 普通投资者与价值投资者：规避风险，化繁为简</h3>
+<p>对于无法时刻盯盘的普通投资者，以及看重企业长期价值的投资者，日内择时的重要性大大降低。</p>
+<ul>
+<li>关注尾盘，降低风险：对于持仓周期稍长（如1-3天）的投资者，可以选择在收盘前建仓，这样可以规避掉当日的盘中波动和隔夜的不确定性风险。</li>
+<li>利用盘后交易，从容决策：新规下的盘后固定价格交易，为上班族提供了便利。可以在收盘后从容复盘，再以确定的收盘价进行委托，避免了盘中冲动的情绪化交易。</li>
+<li>坚持长期主义：价值投资者的核心观点是，与其试图精准把握每一个短期波动，不如建立一套有纪律性的投资计划，关注公司的基本面。在市场恐慌时保持理性，分批买入被低估的优质资产。</li>
+</ul>
+<h3 id="heading-11">总结</h3>
+<p>可以看到，日内择时没有“一招鲜”的万能答案。你的选择，本质上是你交易系统的一个映射：</p>
+<ul>
+<li>如果你追求高波动和高频交易，开盘和尾盘是你的主战场。</li>
+<li>如果你依赖数据和模型，可以尝试寻找统计上有效的特定“微窗口”。</li>
+<li>如果你是长期投资者或上班族，则可以利用尾盘和盘后进行稳健操作，规避不必要的风险。</li>
+</ul>
+<p>关键不在于找到“最佳”时间，而在于找到最适合你自身策略和作息的时间窗口。</p>
+<h2 id="heading-12">四、相关数据</h2>
+<h3 id="heading-13">一天中的低点常常出现在哪个时间？</h3>
+<p>低点分布受市场环境、个股差异影响很大。不过，有以下几项相关研究可以参考：</p>
+<h3 id="1--1">1 日内最低点到收盘的平均涨幅</h3>
+<p>民生证券的一份量化报告统计了今年以来所有A股股票的数据：</p>
+<table>
+<thead>
+<tr>
+<th>统计指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日内最低价到收盘价平均涨幅</td>
+<td>1.86%</td>
+</tr>
+<tr>
+<td>日内最低价到收盘价中位数涨幅</td>
+<td>1.19%</td>
+</tr>
+<tr>
+<td>日内最高价到收盘价平均跌幅</td>
+<td>1.96%</td>
+</tr>
+<tr>
+<td>日内最高价到收盘价中位数跌幅</td>
+<td>1.46%</td>
+</tr>
+</tbody>
+</table>
+<p>这份报告的核心结论是：日内最低点通常出现在收盘之前——从最低点到收盘，平均有1.86%的反弹空间。这意味着在全天的时间轴上，低点更倾向于出现在尾盘时段，而不是早盘或中午。</p>
+<h3 id="2--1">2 强化学习模型的最佳交易时段</h3>
+<p>这份报告还利用强化学习模型对日内各时段的交易效果进行了回测：</p>
+<ul>
+<li>14:00—15:00（尾盘时段） ：模型交易胜率最高</li>
+<li>中午至14:00之间：模型预测的收益最高</li>
+</ul>
+<p>尾盘时段胜率最高，这个结论与“低点常在尾盘附近出现”的逻辑一致——尾盘价格经过全天博弈后相对稳定，信号可靠性更强。</p>
+<h3 id="3--2">3 学术研究的日内效应</h3>
+<p>有学术研究指出，A股市场的日内效应具有明显的 “L”型特征。所谓“L”型，指的是开盘阶段交易活跃、价格波动剧烈，随后市场逐渐趋于平稳，盘中大部分时间处于相对低迷状态，直到尾盘才再次出现异动。这种结构下，价格低点往往出现在盘中偏后的时段，而非开盘附近。</p>
+<h3 id="heading-14">尾盘买入的日内收益期望</h3>
+<p>关于尾盘买入策略的收益期望，不同统计口径得出的结论差异较大，需要区分来看：</p>
+<h3 id="1--2">1. 简单“尾盘买、次日开盘卖”的统计</h3>
+<p>有量化研究者 用2010年至今A股所有股票的历史数据进行了回测：</p>
+<table>
+<thead>
+<tr>
+<th>策略条件</th>
+<th>选股数量</th>
+<th>赚钱概率</th>
+<th>平均收益率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>严格选股条件（特定指标筛选）</td>
+<td>741只（每周约1只）</td>
+<td>22.5%</td>
+<td>-1.08%</td>
+</tr>
+<tr>
+<td>放宽条件后（去除冲突指标）</td>
+<td>24,101次信号</td>
+<td>36.2%</td>
+<td>-0.47%</td>
+</tr>
+</tbody>
+</table>
+<p>即使用最简单的“尾盘买入、次日开盘卖出”策略，赚钱概率约36%，平均每笔亏损0.47%。即使把卖出时间延后到9:40、9:50或10:00，效果仍然较差，赚钱概率均不足50%，平均收益率为负。</p>
+<blockquote>
+<p>⚠️ 注意：这个统计针对的是“无筛选的简单尾盘买入”，不代表所有市场情况下的尾盘策略都无效。有筛选条件的策略（如结合量价指标、市场情绪、分时信号等）结果会有所不同。</p>
+</blockquote>
+<h3 id="2--2">2. 机构量化策略的尾盘收益</h3>
+<p>与散户简单策略不同，机构量化研究显示尾盘时段确实蕴含有效信息：</p>
+<ul>
+<li>有研究报告指出，尾盘期间（14:30—14:57）投资者的交易行为可能蕴含了更多信息，基于尾盘交易构建的因子预测效果显著优于全时段因子。</li>
+<li>强化学习模型在14:00—15:00的胜率最高，说明专业量化模型能够在这个时段捕捉到超额收益。</li>
+</ul>
+<h3 id="heading-15">数据对日线交易者的启示</h3>
+<p>结合这些统计数据，可以提炼几点实用结论：</p>
+<ol>
+<li>低点大概率在尾盘：统计显示日内最低点到收盘平均有1.86%的反弹，这意味着如果你能在接近日内低点的位置买入，尾盘大概率能获得正向收益。这也是为什么之前建议你在14:30后建仓——从统计上看，这时更接近全天低点区域。</li>
+<li>简单尾盘买入≠稳定盈利：无脑在尾盘买入、次日开盘卖出的策略，历史回测平均收益为负（-0.47%）。尾盘交易的优势在于信号确认（日线级别信号在收盘时更可靠），而不是单纯博隔夜溢价。</li>
+<li>环境比时点更重要：尾盘策略的胜率高度依赖市场环境。在大盘弱势或个股高位时，尾盘买入反而可能是陷阱。日线交易者应结合整体市场环境来判断是否在尾盘开仓。</li>
+<li>专业模型能提升尾盘胜率：强化学习等AI模型在尾盘时段（14:00—15:00）的胜率最高，说明尾盘确实存在可被模型捕捉的Alpha，但需要结合量价等多维信息，而非简单跟风买入。</li>
+</ol>
+<h3 id="heading-16">五、总结</h3>
+<h3 id="heading-17">策略总结（基于日线的操作）</h3>
+<p>简单无脑版：</p>
+<p>隔夜复盘选好标的 → 次日上午（9:30-10:00） 处理前日持仓（止盈止损）→ 盘中（10:00-14:30）设置预警、耐心等待信号确认 → 尾盘（14:30后）或盘后（15:05后） 根据收盘信号开新仓。</p>
+<p>这个流程既利用了日线级别的优势（以收盘价为锚），又规避了日内无序波动的陷阱。如果你能严格执行，交易节奏会变得从容很多。</p>
+<p>进阶版：<br />
+基于本文逻辑，根据你所采取的交易策略和日内不同时间的特点，在交易时进行灵活日内择时。</p>
+<h3 id="heading-18">余论</h3>
+<p>A股主板t+1的交易模式在客观上决定了交易关系对（t日买方-t+n日卖方、有底仓和无底仓的同买同卖）天然的不对称性。这种不对称性充满了市场行为、博弈、决策和复杂系统的色彩，其市场机制还有待挖掘。</p>
+<h3 id="heading-19">参考文章</h3>
+<p>参考文章：</p>
+<ul>
+<li>量化专题报告：如何利用AI模型寻找日内最佳买卖点？ <a href="https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&amp;reportid=783212586346&amp;autocallup=no&amp;isfromsina=no">https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&amp;reportid=783212586346&amp;autocallup=no&amp;isfromsina=no</a></li>
+<li>中信建投 | “逐鹿”Alpha专题报告：隔夜-日内异象因子及领先滞后分析    <a href="https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml">https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml</a>](<a href="https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml%5D(https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml)">https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml](https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml)</a>)</li>
+<li>量化专题报告：如何利用AI模型寻找日内最佳买卖点？ <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/783212586346/index.phtml">https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/783212586346/index.phtml</a></li>
+<li>半年10倍，3年A9？全网都在说的尾盘买入法靠谱吗？ <a href="https://m.pinggu.org/bbs/thread-15410469-1-1.html">https://m.pinggu.org/bbs/thread-15410469-1-1.html</a></li>
+</ul>
+<p>未在正文中引用的参考文章</p>
+<p><a href="https://www.163.com/dy/article/KTH2ELSC05568W0A.html?referFrom=">​华泰 | 金工：多维择时模型的拆解与重构</a></p>
+<p><a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/701965898152/index.phtml">​学术文献研究第39期：股票市场是否具有开盘动量效应？</a></p>
+<p><a href="https://news.bjd.com.cn/2026/07/06/11848196.shtml">​北京日报 | A股多项交易新规平稳落地，倒逼投资者从&quot;炒差&quot;转向价值投资</a></p>
+<p><a href="https://epaper.cs.com.cn/zgzqb/html/2026-07/08/nw.D110000zgzqb_20260708_1-A03.htm">​中国证券报 | ETF“抢尾盘”压力缓解 套利逻辑或生变数</a></p>
+<p><a href="https://www.cfc108.com/zxjtqh/attachDir/2024/01/2024010316505165946.pdf#3#1">​中信建投期货 | 负笈游学系列-海外文献推荐：中国投资者异质性与动量交易策略</a></p>
+
+            </div>
+            
+            
+              <div class="next-post">
+                <div class="next">下一篇</div>
+                <a href="/post/6zuzrR/">
+                  <h3 class="post-title">
+                    解决Rust Cargo:Missing manifest in toolchain xxx报错.
+                  </h3>
+                </a>
+              </div>
+            
+
+            
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script type="application/javascript">
+
+AOS.init();
+
+var app = new Vue({
+  el: '#app',
+  data: {
+    menuVisible: false,
+  },
+})
+
+</script>
+
+
+  <script src="//cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
+  <script>
+    hljs.initHighlightingOnLoad()
+  </script>
+
+
+
+
+
+  <!-- 评论区容器 - 使用 div 包裹并限制宽度 -->
+<div class="giscus-container">
+    <script src="https://giscus.app/client.js"
+        data-repo="letmuts/gitalk-comments"
+        data-repo-id="R_kgDOSWB1fw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOSWB1f84C-C4D"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+</div>
+
+<style>
+    /* ========== 评论区宽度控制 ========== */
+    .giscus-container {
+        /* 👇 核心：限制最大宽度，根据你的侧边栏宽度调整这个值 */
+        max-width: 800px;
+        /* 或者使用百分比/calc，例如： */
+        /* max-width: calc(100% - 280px);  */  /* 如果侧边栏约280px宽 */
+        /* max-width: 70%;                   */
+
+        /* 水平居中（可选，按需开启） */
+        margin: 0 auto;
+
+        /* 防止内容溢出 */
+        overflow: hidden;
+
+        /* 确保 padding 不会撑大容器 */
+        box-sizing: border-box;
+
+        /* 与上下内容的间距 */
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    /* 让 giscus 生成的 widget 和 iframe 填满容器 */
+    .giscus-container > .giscus,
+    .giscus-container > giscus-widget,
+    .giscus-container iframe {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* ========== 响应式：小屏幕适配 ========== */
+    @media screen and (max-width: 768px) {
+        .giscus-container {
+            /* 小屏幕上占满宽度，留一点内边距 */
+            max-width: 100%;
+            padding: 0 10px;
+        }
+    }
+
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+        .giscus-container {
+            /* 中等屏幕上适当缩小 */
+            max-width: 85%;
+        }
+    }
+</style>
+<script>console.log("\n%c ✦ Gridea Pro v1.2.1 %c · Theme: simple v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

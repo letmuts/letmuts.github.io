@@ -1,0 +1,892 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Letmut</title>
+    <link>https://letmuts.github.io/</link>
+    <description>Welcome to My Blog</description>
+    <language>zh-cn</language>
+    <generator>Gridea Pro</generator>
+    <lastBuildDate>Mon, 21 Dec 2026 13:28:08 +0800</lastBuildDate>
+    <atom:link href="https://letmuts.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>A股交易的日内择时</title>
+      <link>https://letmuts.github.io/post/FMUCNa/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/FMUCNa/</guid>
+      <pubDate>Sun, 22 Nov 2026 23:34:02 +0800</pubDate>
+      <description><![CDATA[<h2 id="heading">前言</h2>
+<p>我个人习惯于基于日线而并非分时线进行是否交易的决策，但在具体的买入卖出的时间上，我认为日线或者日线的形态本身并不足以为我下单的时间提供足够的参考，所以就有了这篇文章。</p>
+<p>本文旨在明确以下问题：</p>
+<ul>
+<li>
+<p>日内最低点大概率在哪里</p>
+</li>
+<li>
+<p>受到A股T+1交易制度及各时段交易规则以及当日行情、情绪等因素的影响，日内分时线的波动有没有什么规律。</p>
+</li>
+<li>
+<p>尝试从市场行为和博弈的角度解释这种波动规律，而不是简单套用“老经验”，为日内做T提供更具有逻辑的参考。当然，日内做t所依赖的日内波动行情的机制很复杂，光靠本篇文章的“交易择时”视角来分析是不够的。</p>
+</li>
+</ul>
+<br>
+<p>声明：本文为ai创作，所依赖的材料截止到2026年7月底，部分数据可能存在幻觉，请根据市场实际情况灵活参考。具体事实以“参考文章”为准。</p>
+<br>
+<h2 id="heading-1">一、各时段交易规则概览</h2>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>时间</th>
+<th>规则要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开盘集合竞价</td>
+<td>9:15—9:25</td>
+<td>9:15-9:20可挂单可撤单；9:20-9:25只可申报不可撤单；9:25统一撮合生成开盘价</td>
+</tr>
+<tr>
+<td>盘中连续竞价</td>
+<td>9:30—11:30、13:00—14:57</td>
+<td>价格优先、时间优先逐笔撮合；全天流动性最高</td>
+</tr>
+<tr>
+<td>收盘集合竞价</td>
+<td>14:57—15:00</td>
+<td>只可申报不可撤单；统一撮合生成收盘价</td>
+</tr>
+<tr>
+<td>盘后固定价格交易</td>
+<td>15:05—15:30</td>
+<td>以当日收盘价为唯一成交价，按时间优先撮合</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：A股实行T+1交易制度，当日买入的股票需下一交易日才能卖出。另外，在14:57—15:00申报的交易好像是不能在15:05—15:30撤单的。</p>
+</blockquote>
+<br>
+<h2 id="heading-2">二、各时段优缺点对比</h2>
+<br>
+<h3 id="1-915925">1. 开盘集合竞价（9:15—9:25）</h3>
+<ul>
+<li>优点：可提前布局，捕捉开盘价机会；9:20前可撤单，有一定灵活性</li>
+<li>缺点：9:20后不可撤单；开盘价存在不确定性；适合对当日行情有明确判断的投资者</li>
+</ul>
+<br>
+<h3 id="2-9301457">2. 盘中连续竞价（9:30—14:57）</h3>
+<ul>
+<li>优点：流动性最高，可随时根据行情调整；价格实时波动，短线操作空间大</li>
+<li>缺点：需要持续盯盘；盘中波动大，容易受情绪影响追涨杀跌</li>
+</ul>
+<br>
+<h3 id="3-14571500">3. 收盘集合竞价（14:57—15:00）</h3>
+<ul>
+<li>优点：决定当日收盘价，对次日开盘有指引意义</li>
+<li>缺点：不可撤单，挂错无法纠正；价格存在不确定性</li>
+</ul>
+<br>
+<h3 id="4-15051530">4. 盘后固定价格交易（15:05—15:30）</h3>
+<ul>
+<li>优点：按收盘价成交，价格确定性强；适合上班族、定投族；大额调仓不冲击盘中股价</li>
+<li>缺点：无法博弈价格波动；15:00-15:05为系统切换期，无法操作</li>
+</ul>
+<br>
+<h3 id="heading-3">如何选择？</h3>
+<br>
+<h3 id="heading-4">适合盘中交易（连续竞价）的情况：</h3>
+<ul>
+<li>短线交易、做T操作</li>
+<li>需要根据实时行情灵活调整</li>
+<li>对流动性要求高，希望快速成交</li>
+</ul>
+<h3 id="heading-5">适合集合竞价的情况：</h3>
+<ul>
+<li>开盘集合竞价：对当日行情有明确预判，希望以开盘价成交</li>
+<li>收盘集合竞价：希望按收盘价成交，但需接受不可撤单的风险</li>
+</ul>
+<h3 id="heading-6">适合盘后固定价格交易的情况：</h3>
+<ul>
+<li>上班族无法盯盘</li>
+<li>定期定投，希望按收盘价稳定买入</li>
+<li>长线止盈减仓</li>
+<li>大额调仓，避免冲击盘中价格</li>
+</ul>
+<h3 id="heading-7">注意事项</h3>
+<br>
+<h3 id="1-1457">1. 重要操作尽量在14:57前完成</h3>
+<p>收盘集合竞价阶段不可撤单，价格也存在不确定性。想要确保成交或调整仓位，尽量在连续竞价阶段操作。</p>
+<h3 id="2-">2. 盘后交易提前挂单</h3>
+<p>盘后固定价格交易的申报可在盘中提前提交。沪市9:30起可申报，深市9:15起可申报。如果15:00后才挂单，需注意账户资金是否被自动理财扫走。</p>
+<h3 id="3-">3. 警惕券商自动理财的”撞车”</h3>
+<p>部分券商的保证金理财产品会在15:00—15:30自动划转资金。如果你打算参与盘后交易，建议15:00前提交盘后申报，或预留足够资金，或临时关闭自动扫单功能。</p>
+<h3 id="4-">4. 盘中看盘技巧</h3>
+<ul>
+<li>关注量比指标，集合竞价时量比大幅放大且股价上涨，可能是积极信号</li>
+<li>早盘10:30前往往是情绪波动较大的时段，可能出现机会</li>
+<li>制定交易计划并严格执行，不被盘中波动干扰</li>
+</ul>
+<h3 id="heading-8">尾盘异动需谨慎判断</h3>
+<p>新规后，机构大额调仓转移到了盘后固定价格交易，尾盘三分钟的异动真实性下降，不能单纯靠尾盘脉冲判断主力动向。</p>
+<h2 id="heading-9">三、对于交易的日内择时的不同观点</h2>
+<p>关于日内择时，交易者们的观点差异很大，但核心共识是：开盘和收盘时段是最关键的博弈区域。不同流派的交易者，由于投资周期、交易逻辑和风险偏好的不同，对“何时是最佳交易时间”这一问题的回答也大相径庭。</p>
+<p>我把各时段的核心特征和常见策略整理成了一张表，这样看起来会更清楚：</p>
+<table>
+<thead>
+<tr>
+<th>交易时段</th>
+<th>市场特征</th>
+<th>主流观点与策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开盘集合竞价 &amp; 开盘后30分钟 (9:15 - 10:00)</td>
+<td>- 隔夜信息集中释放，情绪最亢奋 - 成交量占全天20%-30% - 波动率占全天约42%，是“黄金半小时” - 易出现跳空缺口</td>
+<td>- 短线交易者：利用高波动捕捉趋势或快进快出 - 趋势跟踪者：利用开盘突破信号捕捉当日方向 - 部分机构观点：将交易集中在开盘后5分钟内完成</td>
+</tr>
+<tr>
+<td>盘中时段 (10:00 - 14:30)</td>
+<td>- 流动性相对稳定，走势趋于平缓 - 存在“微窗口”，如11:00-11:30和13:30-14:00 - 量化资金调仓易引发短暂价格波动</td>
+<td>- 短线交易者：关注“微窗口”的短线套利机会 - AI量化模型：在午盘时段（11:30-14:00） 预测收益较高 - 多数普通投资者：此阶段市场噪音较多，趋势不明，适合观望</td>
+</tr>
+<tr>
+<td>收盘前30分钟 (14:30 - 15:00)</td>
+<td>- 机构调仓与散户平仓叠加 - 波动率再次显著上升，易出现异动 - 尾盘15分钟成交量占比达18% - 可能出现趋势反转信号</td>
+<td>- 短线交易者：捕捉尾盘异动，进行短线套利 - 波段交易者：收盘前建仓，规避隔夜不确定性 - AI量化模型：14:00-15:00交易胜率最高</td>
+</tr>
+<tr>
+<td>盘后固定价格交易 (15:05 - 15:30)</td>
+<td>- 全市场新规，以当日收盘价成交 - “无波动交易窗口” - 不可撤单</td>
+<td>- 上班族/定投族：从容决策，避免尾盘匆忙操作 - 长期投资者：按收盘价执行定投或调仓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="heading-10">不同交易者群体的具体观点</h3>
+<h3 id="1-">1. 短线与超短线交易者：追逐波动，聚焦首尾</h3>
+<p>这类交易者认为，利润来源于价格的短期波动，因此必须选择流动性好、波动性高的时段。</p>
+<ul>
+<li>开盘“黄金半小时” (9:30-10:00)：这是绝对的焦点。市场经过一夜的沉淀，多空力量在开盘时充分展现。强势股可能因利好快速冲高，弱势股可能因利空大幅低开，为短线交易提供了丰富的价差机会。有观点甚至建议，交易应尽量集中在开盘后的前五分钟内完成。</li>
+<li>尾盘“异动时刻” (14:30-15:00)：这是全天第二个关键窗口。机构为了“美化”收盘净值或调整仓位，散户为了规避隔夜风险，都会在此阶段进行操作，导致价格容易出现异常波动。一些交易者会利用尾盘的急跌进行低吸，博弈次日的反弹。</li>
+</ul>
+<h3 id="2-ai">2. 量化与AI模型派：数据驱动，寻找统计规律</h3>
+<p>量化交易者不依赖主观判断，而是通过海量数据回测，寻找统计上显著有效的交易时点。</p>
+<p>午盘时段收益高：有研究显示，AI模型在午盘时段（11:30-14:00） 预测的收益相对较高。</p>
+<p>尾盘时段胜率高：强化学习模型在14:00-15:00的交易胜率最高。</p>
+<ul>
+<li>捕捉“微窗口”：量化模型也会关注一些特定的“微窗口”，例如11:00-11:30和13:30-14:00，认为此时量化资金的调仓行为会引发短暂的价格非效率波动，从而创造套利机会。</li>
+</ul>
+<h3 id="3--1">3. 机构与学术研究：关注结构性差异</h3>
+<p>这类观点更偏向于从市场微观结构和风险定价的角度进行分析。</p>
+<p>A股“隔夜负收益”之谜：研究指出，A股市场存在“隔夜负收益”现象，即持有股票过夜的平均收益在统计上显著为负，这与全球其他市场不同。这意味着，单纯博取隔夜上涨的策略在A股可能并不划算。</p>
+<ul>
+<li>开盘做空预测能力更强：学术研究发现，在开盘时段进行的做空交易，对未来股价下跌的预测能力显著强于收盘时段。这说明开盘时段的信息效率更高，知情交易者更倾向于在这个时段行动。</li>
+</ul>
+<h3 id="4--1">4. 普通投资者与价值投资者：规避风险，化繁为简</h3>
+<p>对于无法时刻盯盘的普通投资者，以及看重企业长期价值的投资者，日内择时的重要性大大降低。</p>
+<ul>
+<li>关注尾盘，降低风险：对于持仓周期稍长（如1-3天）的投资者，可以选择在收盘前建仓，这样可以规避掉当日的盘中波动和隔夜的不确定性风险。</li>
+<li>利用盘后交易，从容决策：新规下的盘后固定价格交易，为上班族提供了便利。可以在收盘后从容复盘，再以确定的收盘价进行委托，避免了盘中冲动的情绪化交易。</li>
+<li>坚持长期主义：价值投资者的核心观点是，与其试图精准把握每一个短期波动，不如建立一套有纪律性的投资计划，关注公司的基本面。在市场恐慌时保持理性，分批买入被低估的优质资产。</li>
+</ul>
+<h3 id="heading-11">总结</h3>
+<p>可以看到，日内择时没有“一招鲜”的万能答案。你的选择，本质上是你交易系统的一个映射：</p>
+<ul>
+<li>如果你追求高波动和高频交易，开盘和尾盘是你的主战场。</li>
+<li>如果你依赖数据和模型，可以尝试寻找统计上有效的特定“微窗口”。</li>
+<li>如果你是长期投资者或上班族，则可以利用尾盘和盘后进行稳健操作，规避不必要的风险。</li>
+</ul>
+<p>关键不在于找到“最佳”时间，而在于找到最适合你自身策略和作息的时间窗口。</p>
+<h2 id="heading-12">四、相关数据</h2>
+<h3 id="heading-13">一天中的低点常常出现在哪个时间？</h3>
+<p>低点分布受市场环境、个股差异影响很大。不过，有以下几项相关研究可以参考：</p>
+<h3 id="1--1">1 日内最低点到收盘的平均涨幅</h3>
+<p>民生证券的一份量化报告统计了今年以来所有A股股票的数据：</p>
+<table>
+<thead>
+<tr>
+<th>统计指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日内最低价到收盘价平均涨幅</td>
+<td>1.86%</td>
+</tr>
+<tr>
+<td>日内最低价到收盘价中位数涨幅</td>
+<td>1.19%</td>
+</tr>
+<tr>
+<td>日内最高价到收盘价平均跌幅</td>
+<td>1.96%</td>
+</tr>
+<tr>
+<td>日内最高价到收盘价中位数跌幅</td>
+<td>1.46%</td>
+</tr>
+</tbody>
+</table>
+<p>这份报告的核心结论是：日内最低点通常出现在收盘之前——从最低点到收盘，平均有1.86%的反弹空间。这意味着在全天的时间轴上，低点更倾向于出现在尾盘时段，而不是早盘或中午。</p>
+<h3 id="2--1">2 强化学习模型的最佳交易时段</h3>
+<p>这份报告还利用强化学习模型对日内各时段的交易效果进行了回测：</p>
+<ul>
+<li>14:00—15:00（尾盘时段） ：模型交易胜率最高</li>
+<li>中午至14:00之间：模型预测的收益最高</li>
+</ul>
+<p>尾盘时段胜率最高，这个结论与“低点常在尾盘附近出现”的逻辑一致——尾盘价格经过全天博弈后相对稳定，信号可靠性更强。</p>
+<h3 id="3--2">3 学术研究的日内效应</h3>
+<p>有学术研究指出，A股市场的日内效应具有明显的 “L”型特征。所谓“L”型，指的是开盘阶段交易活跃、价格波动剧烈，随后市场逐渐趋于平稳，盘中大部分时间处于相对低迷状态，直到尾盘才再次出现异动。这种结构下，价格低点往往出现在盘中偏后的时段，而非开盘附近。</p>
+<h3 id="heading-14">尾盘买入的日内收益期望</h3>
+<p>关于尾盘买入策略的收益期望，不同统计口径得出的结论差异较大，需要区分来看：</p>
+<h3 id="1--2">1. 简单“尾盘买、次日开盘卖”的统计</h3>
+<p>有量化研究者 用2010年至今A股所有股票的历史数据进行了回测：</p>
+<table>
+<thead>
+<tr>
+<th>策略条件</th>
+<th>选股数量</th>
+<th>赚钱概率</th>
+<th>平均收益率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>严格选股条件（特定指标筛选）</td>
+<td>741只（每周约1只）</td>
+<td>22.5%</td>
+<td>-1.08%</td>
+</tr>
+<tr>
+<td>放宽条件后（去除冲突指标）</td>
+<td>24,101次信号</td>
+<td>36.2%</td>
+<td>-0.47%</td>
+</tr>
+</tbody>
+</table>
+<p>即使用最简单的“尾盘买入、次日开盘卖出”策略，赚钱概率约36%，平均每笔亏损0.47%。即使把卖出时间延后到9:40、9:50或10:00，效果仍然较差，赚钱概率均不足50%，平均收益率为负。</p>
+<blockquote>
+<p>⚠️ 注意：这个统计针对的是“无筛选的简单尾盘买入”，不代表所有市场情况下的尾盘策略都无效。有筛选条件的策略（如结合量价指标、市场情绪、分时信号等）结果会有所不同。</p>
+</blockquote>
+<h3 id="2--2">2. 机构量化策略的尾盘收益</h3>
+<p>与散户简单策略不同，机构量化研究显示尾盘时段确实蕴含有效信息：</p>
+<ul>
+<li>有研究报告指出，尾盘期间（14:30—14:57）投资者的交易行为可能蕴含了更多信息，基于尾盘交易构建的因子预测效果显著优于全时段因子。</li>
+<li>强化学习模型在14:00—15:00的胜率最高，说明专业量化模型能够在这个时段捕捉到超额收益。</li>
+</ul>
+<h3 id="heading-15">数据对日线交易者的启示</h3>
+<p>结合这些统计数据，可以提炼几点实用结论：</p>
+<ol>
+<li>低点大概率在尾盘：统计显示日内最低点到收盘平均有1.86%的反弹，这意味着如果你能在接近日内低点的位置买入，尾盘大概率能获得正向收益。这也是为什么之前建议你在14:30后建仓——从统计上看，这时更接近全天低点区域。</li>
+<li>简单尾盘买入≠稳定盈利：无脑在尾盘买入、次日开盘卖出的策略，历史回测平均收益为负（-0.47%）。尾盘交易的优势在于信号确认（日线级别信号在收盘时更可靠），而不是单纯博隔夜溢价。</li>
+<li>环境比时点更重要：尾盘策略的胜率高度依赖市场环境。在大盘弱势或个股高位时，尾盘买入反而可能是陷阱。日线交易者应结合整体市场环境来判断是否在尾盘开仓。</li>
+<li>专业模型能提升尾盘胜率：强化学习等AI模型在尾盘时段（14:00—15:00）的胜率最高，说明尾盘确实存在可被模型捕捉的Alpha，但需要结合量价等多维信息，而非简单跟风买入。</li>
+</ol>
+<h3 id="heading-16">五、总结</h3>
+<h3 id="heading-17">策略总结（基于日线的操作）</h3>
+<p>简单无脑版：</p>
+<p>隔夜复盘选好标的 → 次日上午（9:30-10:00） 处理前日持仓（止盈止损）→ 盘中（10:00-14:30）设置预警、耐心等待信号确认 → 尾盘（14:30后）或盘后（15:05后） 根据收盘信号开新仓。</p>
+<p>这个流程既利用了日线级别的优势（以收盘价为锚），又规避了日内无序波动的陷阱。如果你能严格执行，交易节奏会变得从容很多。</p>
+<p>进阶版：<br />
+基于本文逻辑，根据你所采取的交易策略和日内不同时间的特点，在交易时进行灵活日内择时。</p>
+<h3 id="heading-18">余论</h3>
+<p>A股主板t+1的交易模式在客观上决定了交易关系对（t日买方-t+n日卖方、有底仓和无底仓的同买同卖）天然的不对称性。这种不对称性充满了市场行为、博弈、决策和复杂系统的色彩，其市场机制还有待挖掘。</p>
+<h3 id="heading-19">参考文章</h3>
+<p>参考文章：</p>
+<ul>
+<li>量化专题报告：如何利用AI模型寻找日内最佳买卖点？ <a href="https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&amp;reportid=783212586346&amp;autocallup=no&amp;isfromsina=no">https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&amp;reportid=783212586346&amp;autocallup=no&amp;isfromsina=no</a></li>
+<li>中信建投 | “逐鹿”Alpha专题报告：隔夜-日内异象因子及领先滞后分析    <a href="https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml">https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml</a>](<a href="https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml%5D(https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml)">https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml](https://finance.sina.com.cn/wm/2025-11-26/doc-infystcp1980904.shtml)</a>)</li>
+<li>量化专题报告：如何利用AI模型寻找日内最佳买卖点？ <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/783212586346/index.phtml">https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/783212586346/index.phtml</a></li>
+<li>半年10倍，3年A9？全网都在说的尾盘买入法靠谱吗？ <a href="https://m.pinggu.org/bbs/thread-15410469-1-1.html">https://m.pinggu.org/bbs/thread-15410469-1-1.html</a></li>
+</ul>
+<p>未在正文中引用的参考文章</p>
+<p><a href="https://www.163.com/dy/article/KTH2ELSC05568W0A.html?referFrom=">​华泰 | 金工：多维择时模型的拆解与重构</a></p>
+<p><a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/701965898152/index.phtml">​学术文献研究第39期：股票市场是否具有开盘动量效应？</a></p>
+<p><a href="https://news.bjd.com.cn/2026/07/06/11848196.shtml">​北京日报 | A股多项交易新规平稳落地，倒逼投资者从&quot;炒差&quot;转向价值投资</a></p>
+<p><a href="https://epaper.cs.com.cn/zgzqb/html/2026-07/08/nw.D110000zgzqb_20260708_1-A03.htm">​中国证券报 | ETF“抢尾盘”压力缓解 套利逻辑或生变数</a></p>
+<p><a href="https://www.cfc108.com/zxjtqh/attachDir/2024/01/2024010316505165946.pdf#3#1">​中信建投期货 | 负笈游学系列-海外文献推荐：中国投资者异质性与动量交易策略</a></p>
+]]></description>
+    </item>
+    <item>
+      <title>解决Rust Cargo:Missing manifest in toolchain xxx报错.</title>
+      <link>https://letmuts.github.io/post/6zuzrR/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/6zuzrR/</guid>
+      <pubDate>Fri, 29 May 2026 13:52:21 +0800</pubDate>
+      <description><![CDATA[<p>在执行cargo install时,有时会碰到Missing manifest in toolchain xxx的报错.本文提供修复这类错误的一个思路.</p>
+<!-- more -->
+<h2 id="heading">问题描述</h2>
+<p>在我使用cargp安装mdbook依赖时,我遇到了奇怪的报错,如下:</p>
+<pre><code>\rustbook_zhcn-main&gt; cargo install mdbook
+error: process didn't exit successfully: rustc -vV (exit code: 1)
+--- stderr
+error: Missing manifest in toolchain '1.90-aarch64-pc-windows-msvc'
+</code></pre>
+<h2 id="heading-1">报错原因</h2>
+<p>在说明错误原因之前,先要解释下rust toolchain的概念.</p>
+<p>Rust工具链 (Rust toolchain)是rust编译(rustc),构建项目,依赖包管理(cargo)等相关工具的集合.rustup事实上是rust及rust工具链的安装管理工具.(安装rust的过程其实等价于安装rust工具链的过程.).</p>
+<p>在这个错误中,rustc在调用工具链中其它编译构建依赖也就是<code>1.90-aarch64-pc-windows-msvc</code>)时发生了错误,标准库<code>stderr</code>传递了详细错误:&ldquo;Missing manifest in toolchain&rdquo;,工具链中缺少依赖库.</p>
+<p>实际上在我们执行<code>cargo install mdbook</code>时,cargo会自动检查构建mdbook所需的依赖,并传参给rustc,rustup等其它工具链模块,自动完成构建程序.在此过程中,rustup会自动静默下载或调用所需的工具链依赖,由于笔者在此过程中不小心断网,导致rustup没能安装<code>1.90-aarch64-pc-windows-msvc</code>,最终出现了error: Missing manifest in toolchain的错误.</p>
+<h2 id="heading-2">解决方案</h2>
+<p>执行<code>rustup update</code>命令,重新检查工具链模块安装即可.</p>
+<p>如果不行的话,请执行和rustup相关的错误检查步骤.</p>
+<p>参考:<br />
+<a href="https://github.com/rust-lang/rustup/issues/4863">https://github.com/rust-lang/rustup/issues/4863</a><br />
+<a href="https://rust-lang.github.io/rustup/concepts/index.html">https://rust-lang.github.io/rustup/concepts/index.html</a></p>
+]]></description>
+      <category>rust</category>
+    </item>
+    <item>
+      <title>编译Codewhale的Windows on Arm（ARM64）版本</title>
+      <link>https://letmuts.github.io/post/vwEQ89/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/vwEQ89/</guid>
+      <pubDate>Fri, 22 May 2026 03:28:30 +0800</pubDate>
+      <description><![CDATA[<p>构建编译Codewhale的Windows on Arm版本的教程</p>
+<!-- more -->
+<p>如题：最近我打算在我的matebook e go，一台win on arm的设备上写代码。但突然发现，在Codewhale的GitHub<a href="https://github.com/Hmbown/Codewhale">仓库</a>中，并没有提供winarm版本。于是我决定自己进行编译。作为Rust项目，Codewhale其实还是很好编译的。但其实也有很多小坑。笔者把编译当中遇到的问题记在这里。</p>
+<p>当然，你也可以到我的仓库当中下载已经编译好的二进制exe：<br />
+<a href="https://github.com/letmuts/codewhale_winarm">https://github.com/letmuts/codewhale_winarm</a></p>
+<h3 id="heading">问题：</h3>
+<p>cd到仓库目录，执行<code>cargo build --release</code>,出现如下报错：</p>
+<pre><code>
+
+warning: aws-lc-sys@0.41.0: Environment Variable found 'CARGO_ENCODED_RUSTFLAGS': ''
+warning: aws-lc-sys@0.41.0: Emitting configuration: cargo:rustc-cfg=universal
+warning: aws-lc-sys@0.41.0: Building with: CC
+warning: aws-lc-sys@0.41.0: Symbol Prefix: Some(&quot;aws_lc_0_41_0&quot;)
+warning: aws-lc-sys@0.41.0: Target platform: 'aarch64-pc-windows-msvc'
+warning: aws-lc-sys@0.41.0: Windows ARM64 (aarch64-pc-windows-msvc) requires clang-cl. Install the 'C++ Clang Compiler for Windows' component in Visual Studio Build Tools, or set CC to a working clang-cl. See User Guide: https://aws.github.io/aws-lc-rs/index.html
+warning: aws-lc-sys@0.41.0: Compilation of 'stdalign_check.c' failed - Err(Error { kind: ToolExecError, message: &quot;command did not execute successfully (status code exit code: 2): \&quot;C:\\\\Program Files\\\\Microsoft Visual 
+。。。。。
+warning: build failed, waiting for other jobs to finish...
+error: failed to compile `deepseek-tui v0.8.39`, intermediate artifacts can be found at `C:\Users\***\AppData\Local\Temp\cargo-installuYij5Y`.
+To reuse those artifacts with a future compilation, set the environment variable `CARGO_BUILD_BUILD_DIR` to that path.
+</code></pre>
+<p>从报错中可以看出，问题出在<code>aws-lc-sys</code>这个<code>crate</code>的编译上。我的系统是Windows ARM64 (aarch64-pc-windows-msvc)，而aws-lc-sys编译所需的ARM汇编文件（.S）和某些 GCC/Clang专有选项（如 -march=armv8.4-a+sha3），微软的 MSVC 编译器（cl.exe）无法处理。</p>
+<p>这属于Rust编译不便的经典问题了,但其实锅也不能让Rust全背.而且编译器里都已经给你写出来问题出在哪里了.</p>
+<h3 id="heading-1">解决方案</h3>
+<p>这里给出两种方案,供大家选择,我使用的是方案一:</p>
+<p>首先,无论使用哪种方案,你都要安装rust.关于安装rust的教程,请参看<a href="https://sakuraflows.github.io/post/start-rust-on-windows/">在Windows上入门Rust的第一步</a></p>
+<h4 id="visual-studio-installer-">方案一:Visual Studio Installer 添加组件</h4>
+<p>此方案较简单,但安装的依赖较多.</p>
+<p>首先要下载如下内容:</p>
+<ul>
+<li><a href="https://github.com/Hmbown/Codewhale">Codewhale</a></li>
+<li>下载并安装rust</li>
+<li>下载visual studio installer</li>
+</ul>
+<p>然后打开vs installer&mdash;&ndash;单个组件,安装如下组件:</p>
+<ul>
+<li>适用于x64/x86的MSVC生成工具（最新版）</li>
+<li>适用于ARM64/ARM64EC的MSVC生成工具</li>
+<li>适用于Windows的C++Clang 编译器</li>
+<li>Windows 11 SDK</li>
+</ul>
+<p>cd到你下载的Codewhale源码路径,然后执行<code>cargo build --release</code>,输出的编译结果会提示你编译好的exe所在的路径.</p>
+<p>或者你直接运行<code>cargo install Codewhale</code>也可以,cargo会为你配置一切,这样做你就可以直接打开powershell执行<code>codewhale</code>就可以使用了.</p>
+<h4 id="-llvm-clang-cl">方法二：单独安装 LLVM（包含 clang-cl）</h4>
+<p>此方案较复杂,但此方案使用的是开源工具链,编译出的二进制可以应用于商业环境中,而不必担心通过微软visualstudioinstaller安装build tools造成的可能侵权的问题.(当然你前期配置rust环境也要使用gun工具链)</p>
+<p>首先需前往<a href="github.com/llvm/llvm-project">llvm project</a>,在release中下载<code>clang+llvm-22.1.6-aarch64-pc-windows-msvc.tar</code>.</p>
+<p>将压缩包解压,确保<code>bin\\clang-cl.exe</code>存在.</p>
+<p>现在有两个小方案:<br />
+1.直接在设备上安装Codewhale:<br />
+临时设置变量</p>
+<pre><code>$env:CC = &quot;C:\Users\fulde\projects\Codewhale\llvm\bin\clang-cl.exe&quot;
+$env:CXX = &quot;C:\Users\fulde\projects\Codewhale\llvm\bin\clang-cl.exe&quot;
+$env:PATH = &quot;C:\Users\fulde\projects\Codewhale\llvm\bin;$env:PATH&quot;  # 可选，方便 clang-cl 被调用
+</code></pre>
+<p>执行:<code>cargo clean</code>和<code>cargo install</code></p>
+<br>
+<br>
+<p>2.或者可以先克隆<a href="https://github.com/Hmbown/DeepSeek-TUI">deepseektui</a>源代码,cd到下载目录,执行<code>cargo build --release</code>.</p>
+<p>完成.</p>
+]]></description>
+      <category>rust</category>
+    </item>
+    <item>
+      <title>在Windows上入门Rust的第一步</title>
+      <link>https://letmuts.github.io/post/start-rust-on-windows/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/start-rust-on-windows/</guid>
+      <pubDate>Sat, 16 May 2026 04:27:57 +0800</pubDate>
+      <description><![CDATA[<h5 id="heading">本文包含</h5>
+<ul>
+<li>如何在windows上安装rust</li>
+<li>配置vscode+git+deepseek的全套运行开发环境</li>
+<li>入门教程推荐。</li>
+</ul>
+<!-- more -->
+<h3 id="1rust">1.下载rust及其所需的组件</h3>
+<p>前往官网页面下载rust：https://rust-lang.org/zh-CN/tools/install/<br />
+下载git：https://git-scm.com/install/<br />
+下载vscode：https://code.visualstudio.com/Download<br />
+下载visual studio installer：https://visualstudio.microsoft.com/zh-hans/downloads/</p>
+<h3 id="2">2.安装</h3>
+<p>关于安装的顺序：<br />
+如果你之前已经装过vscode或者git那自然没什么好说的了，如果你是第一次安装的话，建议按我文章的先后顺序来，免得出现一些奇奇怪怪的bug。</p>
+<ul>
+<li>
+<p>2.1 安装vscode</p>
+</li>
+<li>
+<p>2.2 安装git<br />
+安装git可以参考<a href="https://zhuanlan.zhihu.com/p/1964000713093940297">Git安装【详细图文教程】</a></p>
+</li>
+</ul>
+<p>以上两点没什么好说的，如果不会的话可以去网上搜一下教程。</p>
+<h5 id="23-rust">2.3 安装rust</h5>
+<ul>
+<li>安装rust<br />
+在运行<code>rust-init.exe</code>时，程序会自动检测设备和系统环境，基本上一路enter过去就可以了。</li>
+</ul>
+<p>在windows上，rust默认采用的是MSVC 工具链（Microsoft Visual C++），因此在安装完后还要安装MSVC 工具链.</p>
+<br>
+<ul>
+<li>为cargo换源：<br />
+打开windows终端（powershell），输入如下指令，使用记事本打开cargo的配置文件：<br />
+<code>notepad $env:USERPROFILE\.cargo\config.toml</code><br />
+如果显示该路径不存在或没有此文件的话，那就先创建文件之后再进行编辑。或者执行<code>mkdir -p $env:USERPROFILE\.cargo</code>.<br />
+将如下内容复制到配置文件中并保存：</li>
+</ul>
+<pre><code>[source.crates-io]
+replace-with = 'ustc'
+
+[source.ustc]
+registry = &quot;sparse+https://mirrors.ustc.edu.cn/crates.io-index/&quot;
+</code></pre>
+<p>我使用的是中科大的镜像源，你也可以去网上找其他的镜像源。</p>
+<ul>
+<li>为rustup换源</li>
+</ul>
+<p>按 Win + R，输入 <code>sysdm.cpl</code> 回车 → 点击 “高级” → “环境变量”。<br />
+在“用户变量”或“系统变量”中点击“新建”：<br />
+变量名：<code>RUSTUP_DIST_SERVER</code>，变量值：<code>https://mirrors.ustc.edu.cn/rust-static</code><br />
+变量名：<code>RUSTUP_UPDATE_ROOT</code>，变量值：<code>https://mirrors.ustc.edu.cn/rust-static/rustup</code><br />
+确认后，重新打开终端窗口即可生效。</p>
+<p>换源完成。</p>
+<h5 id="24msvc">2.4安装MSVC以及必要的依赖组件</h5>
+<p>打开你在visual studio官网上下载的visual studio安装程序,选择“单个组件”<br />
+勾选如下工具:<br />
+<code>适用于x64/x86的MSVC生成工具（最新版）</code>（ARM设备勾选适用于ARM64/ARM64EC的MSVC生成工具（最新版））<br />
+<code>Windows 11 SDK</code>（或者windows10 sdk）</p>
+<p>点击安装即可。</p>
+<h5 id="25-gitrustgithub-copilotdeepseek">2.5 配置git、rust开发所需的插件以及添加GitHub copilot对于deepseek的支持插件。</h5>
+<p>得益于rust严格的语法规范和编译检查，这门语言非常适合ai代码生成。如果不配置好ai代码工具的话，那我认为你的rust将会失去一半灵魂。这一部分，将会介绍vscode中rust开发插件、git配置和DeepSeek V4 for Copilot Chat插件的配置方式。</p>
+<p>首先打开vscode，安装如下插件并按提示进行配置：</p>
+<ul>
+<li>rust-analyzer（由rust-lang官方开发的组件）</li>
+<li>Crates-io（用于管理rust项目当中的依赖，并可以自动检查升级这些依赖）</li>
+<li>GitHub Copilot Chat（vscode内置组件）</li>
+<li>DeepSeek V4 for Copilot Chat（通过Copilot的非公开api增加Copilot对deepseek的支持）</li>
+</ul>
+<p>配置git：<br />
+一般来说，如果你的设备已经安装完git的话，那么vscode将会自动找到它。</p>
+<p>如果提示错误的话，可以点击左下角的齿轮图标（管理）——设置，<br />
+在上方配置项搜索框中输入<code>git:path</code>,找到这项配置选项,点击&quot;在settings.json中编辑&quot;<br />
+只修改<code>&quot;git.path&quot;: </code>这一项,在后面输入你设备中git.exe的路径即可.<br />
+例如:</p>
+<pre><code>&quot;git.path&quot;: &quot;C:\\Program Files\\Git\\bin\\git.exe&quot;
+</code></pre>
+<p>至此全部完成.</p>
+<h3 id="3-rust">3 初步了解rust环境</h3>
+<p>以下内容来自<a href="https://rust-lang.org/zh-CN/learn/get-started/">快速配置 Rust 开发环境并编写一个小应用！</a><br />
+Rust 的升级非常频繁。如果您安装 Rustup 后已有一段时间，那么很可能您的 Rust 版本已经过时了。运行 <code>rustup update</code> 获取最新版本的 Rust。<br />
+<code>rustup</code>是rust安装和工具链的管理工具.卸载rust可以运行<code>rustup self uninstall</code><br />
+<code>Cargo</code>：Rust 的构建工具和包管理器<br />
+您在安装 Rustup 时，也会安装 Rust 构建工具和包管理器的最新稳定版，即 Cargo。Cargo 可以做很多事情：<br />
+<code>cargo build</code> 可以构建项目<br />
+<code>cargo run</code> 可以运行项目<br />
+<code>cargo doc</code> 可以为项目构建文档<br />
+<code>cargo publish</code> 可以将库发布到 crates.io。<br />
+要检查您是否安装了Rust和Cargo，可以在终端中运行：<code>cargo --version</code><br />
+我们将在新的 Rust 开发环境中编写一个小应用。首先用 Cargo 创建一个新项目。在您的终端中执行：<br />
+<code>cargo new hello-rust</code><br />
+这会生成一个名为<code>hello-rust</code>的新目录，其中包含以下文件：</p>
+<pre><code>hello-rust
+|- Cargo.toml
+|- src
+  |- main.rs
+</code></pre>
+<p><code>Cargo.toml</code> 为Rust的清单文件。其中包含了项目的元数据和依赖库。<br />
+<code>src/main.rs</code> 为编写应用代码的地方。<br />
+<code>cargo new</code> 会生成一个新的“Hello, world!”项目！我们可以进入新创建的目录中，执行下面的命令来运行此程序：<br />
+<code>cargo run</code></p>
+<h3 id="4-">4 推荐教程</h3>
+<p>入门教程推荐：</p>
+<p><a href="https://kaisery.github.io/trpl-zh-cn/title-page.html">Rust 程序设计语言</a><br />
+或者如果访问有问题的话（没问题的话我为什么要自己重新部署..），你可以访问我自己部署的页面：<a href="https://letmuts.github.io/rustbook/title-page.html">Rust 程序设计语言</a></p>
+<p>参考：<br />
+<a href="https://zhuanlan.zhihu.com/p/678846997">Rust，msvc工具链最小安装，VisualStudio Installer里怎么选</a><br />
+<a href="https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/README.zh-cn.md">VScode插件 DeepSeek V4 for Copilot Chat</a><br />
+<a href="https://blog.csdn.net/qq_29752857/article/details/148683647">解决 Rust 编译错误：link.exe 未找到</a></p>
+]]></description>
+      <category>rust</category>
+    </item>
+    <item>
+      <title>华为Matebook E Go （8cx Gen3）不完全使用教程（长期更新）</title>
+      <link>https://letmuts.github.io/post/matebookguide1/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/matebookguide1/</guid>
+      <pubDate>Wed, 06 May 2026 10:01:09 +0800</pubDate>
+      <description><![CDATA[<p>作为一台搭载骁龙8cx Gen3的二合一设备来说，它的性能即使放到现在来说也不算过时。又因为windows on arm的对ARM支持的不断改善（25H2已支持对部分AVX指令集的兼容），以及本身的特殊特性（ARM特有的超长续航、二合一触控手写），个人认为它在今天也具有非常好的可玩性和相当的实用性。</p>
+<br>
+<br>
+<h2 id="heading">设备简评</h2>
+<p>已经购买的可以跳过不看。</p>
+<p>简单来说，如果你遇到如下痛点，那么这台设备对你来说几乎是最适合的：</p>
+<ul>
+<li>对安卓模拟器运行galgame的兼容度不满意。</li>
+</ul>
+<p>这台设备几乎可以运行所有的galgame，少部分在打满c++运行库后也可以运行，被称为旮娄神机一点都不过分。（你猜我为什么买它）</p>
+<ul>
+<li>中度文档办公，PPT汇报，网课，投屏书写，表格办公</li>
+</ul>
+<p>不要被现在市面上吹捧安卓平板办公能力的评测骗了，这些评测本质上都是在制造需求而不是满足需求，但凡用安卓平板打开文档调个GBK字体，设置下稍微复杂的ppt或者打开一个doc文件、带公式或者宏的表格就老实了，文字办公这一块有且只有windows设备胜任。<br />
+上面之所以不写重度办公并不是因为性能或者兼容性问题，而是它的只有12寸的屏幕，并列窗口打开多个文档时会稍显逼仄。假设你习惯用小屏（14或13寸）笔记本的话，我想在它上面进行重度办公也不是不行。</p>
+<ul>
+<li>使用VS Code，进行远程ssh等轻度开发向操作。</li>
+</ul>
+<p>甚至开WSL2编译kernel都不是什么问题。</p>
+<br>
+<br>
+<p>当然这台设备也有以下巨坑（不限于以下几点）：</p>
+<ul>
+<li>ARM上转译运行x86程序的兼容性问题。这其中最大的坑又当属于不支持x86、x64内核模式驱动兼容运行。这意味着大多数的老旧款打印机，芯片和其它类型的非通用协议（需要额外装驱动的那种）设备都不能运行。</li>
+</ul>
+<p>但理论上其实可以通过WSL2+CUPS（通用unix打印系统）、虚拟机直通等方案间接实现间接支持。另外ADB（安卓调试桥）是可以用的。<br />
+总之，你的设备是否能兼容ARM设备取决于是否有ARM架构的驱动，如果你不知道的话，那大概率就是没有。</p>
+<ul>
+<li>
+<p>matebook e go的包括触摸屏、手写笔在内的大多数驱动都是x86架构，转译运行在设备上，这意味着流畅度的降低、耗电量提高和设备发热。</p>
+</li>
+<li>
+<p>更新高通提供的新版驱动会导致华为的色彩设置功能不可用。</p>
+</li>
+<li>
+<p>windows下不支持原生vulkan（部分程序无法识别），linux下对vulkan的支持版本较低。</p>
+</li>
+</ul>
+<p>直接后果就是minecraft、一些模拟器（如eden、mumu模拟器）运行时出现问题，或直接无法运行。<br />
+可以通过杂交驱动强兼，但可能存在杂交驱动稳定性问题（我没遇到过）</p>
+<ul>
+<li>
+<p>3.5mm音频输出只支持16位，但实际上听不出来很大的差别。</p>
+</li>
+<li>
+<p>部分二手设备的电池存在较为明显老化的现象（即使这样续航也可以达到5小时左右）。</p>
+</li>
+</ul>
+<p>此外，市面上大部分流通的二手设备都是不贴膜的，屏幕多多少少会有划痕，如果你极度重视屏幕素质和显示体验的话，那么你可能需要多花几百块钱+更多的蹲有贴膜设备的时间，相信我，如果你确实作为准主力设备来使用的话，对于完美党的你来说，多花的钱是值得的，绝对不要贪便宜。</p>
+<br>
+<br>
+<h2 id="heading-1">文件系统与基础驱动</h2>
+<p>关于这方面，前面其实已经有人研究过了，详见：<a href="https://blog.remiki.ren/archives/21/">华为 Matebook E Go 2022 性能版 (8cx Gen 3) 体验 </a>和<a href="https://blog.remiki.ren/archives/36/">Matebook E Go 的正确折腾方法（和杂记） </a></p>
+<p>需要补充的是：</p>
+<p>华为电脑管家已经推出了ARM版本，下载链接：https://consumer.huawei.com/cn/support/laptops/matebook-e-go/，打开页面后点击“驱动下载”——“电脑管家”，就能下载到版本为14.0.7.260的arm版本的电脑管家。但是这个版本的屏幕拓展/多屏协同的功能还是存在问题，很多子进程的架构还是x64.</p>
+<br>
+<br>
+<h2 id="heading-2">系统安装</h2>
+<p><strong>停留版本选择：</strong></p>
+<p>如果要自己重装系统的话，我推荐 Windows 11 25H2 专业版。这个版本的系统在ARM转译运行x86程序，更新频率，稳定性等方面做到了完美平衡。微软对arm设备上的体验正在做持续优化，几个大版本的更新后我的设备的流畅度和兼容性有肉眼可见的提升，现在还远没有到养老的时候，因此从这个角度来说，我不推荐lOT版本。下半年微软将会在正式版通道推送26H2版本，届时26H2可能会成为最好的系统版本。</p>
+<p><strong>重装方法</strong>：</p>
+<p>网上虽然有从头开始重装系统的教程，但是我不推荐从零开始,因为你可能会遇到各种奇奇怪怪的问题。</p>
+<p>主流的方法有以下两个：</p>
+<ul>
+<li>使用其他人打包好的镜像并搭配附带的教程。</li>
+<li>使用原厂PE进行重装。</li>
+</ul>
+<p>在重装系统后再通过Windows更新/修改组策略等方法升级到25H2版本的系统。</p>
+<p>可以参考如下链接：<br />
+<a href="https://www.coolapk.com/feed/64793912?s=N2RiMTYwNzYyNWQ2MzBiZzZhMTg4ZmYyega1601">华为Matebook E Go 原厂镜像,2022性能版（21h2）自制24h2镜像+全驱动备份</a></p>
+<p>如果后面我重装系统的话，也会单独写一篇重装系统的文。</p>
+<hr />
+<br>
+<br>
+<h2 id="heading-3">提升体验，打通使用前的最后一公里</h2>
+<p><strong>基础配置</strong></p>
+<ul>
+<li><strong>提高刷新率</strong></li>
+</ul>
+<p>华为matebook e go支持120hz刷新率,在使用手写笔手写时,提高刷新率可以显著提高手写的流畅性.</p>
+<ul>
+<li>激活windows系统</li>
+</ul>
+<p>我推荐:<a href="https://github.com/massgravel/Microsoft-Activation-Scripts">Microsoft-Activation-Scripts</a><br />
+打开powershell,运行<code>irm https://get.activated.win | iex</code>,根据提示即可激活.</p>
+<ul>
+<li><strong>打满运行库</strong></li>
+</ul>
+<p>1 安装Visual C++ v14 Redistributable</p>
+<p>打开下面的链接,下载<code>Visual C++ v14 Redistributable</code>x64体系结构版本.<br />
+<a href="https://aka.ms/vc14/vc_redist.x64.exe">https://aka.ms/vc14/vc_redist.x64.exe</a><br />
+或者打开这个链接<a href="https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170">Microsoft Visual C++ 可再发行程序包最新支持的下载</a></p>
+<p>2 安装其它运行库</p>
+<p>打开此<a href="https://blog.csdn.net/weixin_43101805/article/details/155573309">链接</a>,下载运行库合集.<br />
+注意:在安装中,让你选择组件时,只选择以下组件,不要全打上,<strong>否则会和上一步中安装的库发生冲突!!!</strong></p>
+<pre><code>Visual Basic Virtual Machine(5.1)
+Visual Basic Virtual Machine(6.0)
+Microsoft C Runtime Library 2002(7.0.9975.0)
+Microsoft C Runtime Library 2003(7.10.6119.0)
+Microsoft Visual C++2005 SP1(8.0.61187)
+Microsoft Visual C++2008 SP1(9.0.30729.7523)
+Microsoft Visual C++2010 SP1(10.0.40219.473)
+Microsoft Visual C++2012 UP4(11.0.61135.400)
+Microsoft Visual C++2013(12.0.40664.0)
+</code></pre>
+<br>
+<ul>
+<li><strong>安装vulkan兼容包和魔改驱动</strong></li>
+</ul>
+<p>1 安装vulkan兼容包:<br />
+打开微软商店,搜索<code>Vulkan</code>,找到<code>OpenCL™、OpenGL® 和 Vulkan® 兼容包</code>并下载安装,重启完成安装.</p>
+<p>2 安装魔改驱动<br />
+骁龙8cxgen3有多个版本的社区魔改驱动,我比较推荐酷安LostStar_1029大佬的驱动.<br />
+安装教程参考如下链接:<br />
+<a href="https://www.coolapk.com/feed/66880602?s=MDY4MDA0YmUyNWQ2MzBiZzZhMDAyNjVmega1601">8cx Gen3显卡魔改驱动已更新20250716版本</a></p>
+<ul>
+<li><strong>解决长时间睡眠关机的问题</strong></li>
+</ul>
+<p>如果不想让你的设备休眠,同时保持较低电量的待机，可以参考我的这篇文章：<br />
+<a href="https://sakuraflows.github.io/post/matebook-e-go-2023xing-neng-ban-fang-zhi-chang-shi-jian-shui-mian-hou-jin-ru-xiu-mian-zhuang-tai/">MateBook E Go 2023性能版防止长时间睡眠后进入休眠状态</a></p>
+<h3 id="heading-4">兼容性与扩展配置</h3>
+<ul>
+<li><strong>arm仿真设置</strong></li>
+</ul>
+<p>Windows on ARM 支持使用 Prism 在模拟下运行 x86 和 x64 应用程序。 Prism 包含许多优化功能，以确保仿真快速且性能良好，以便获得良好的用户体验。<br />
+默认情况下，Prism 在性能优化与应用兼容性之间达到最佳平衡。 在 Prism 下运行应用兼容性问题的罕见情况下，Windows 提供了可选的仿真设置，可用于调整 Prism 用于应用的行为和优化。 更改这些设置可能会增加应用程序的兼容性，通常以性能为代价。</p>
+<p>请参考下面的文章:<br />
+<a href="https://learn.microsoft.com/zh-cn/windows/arm/apps-on-arm-program-compat-troubleshooter">调整 Arm 上的仿真设置 | </a></p>
+<p>另外，在运行一些程序时（比如某些galgame），如果出现莫名奇妙的问题，那么可以将预设调到“严格”，这样会增加程序的兼容性。</p>
+<ul>
+<li><strong>在windows on Arm上运行安卓系统</strong></li>
+</ul>
+<p>window的安卓子系统已经停更,本文提供在windows设备下运行Android系统的两种方式:</p>
+<p>方式一:下载mumu模拟器 windows on ARM版:<br />
+<a href="https://mumu.163.com/">MuMu模拟器</a></p>
+<p>方式二:WSL2安装waydroid (此方法比较复杂,不推荐)<br />
+请参考这篇文章:<br />
+<a href="https://sakuraflows.github.io/post/compile-wsl2-kernel-for-waydroid-on-arm-wsl2/">ARM下WSL2编译可运行waydroid的WSL2（ARM）内核</a></p>
+<ul>
+<li><strong>安装社区逆向开发的原生ARM64的触控驱动</strong><br />
+:<a href="https://github.com/awarson2233/EGoTouchRev">EGoTouchRev</a></li>
+</ul>
+<p>官方提供的x64的架构的触控驱动通过转译运行在Windows on arm上,造成设备发热,流畅度下降等问题,这版逆向驱动为原生ARM64,有利于设备降低耗电发热,提高流畅性.EGoTouchRev的最近版本功能比较稳定,但也会偶发手写断连的问题,请根据实际情况安装使用.</p>
+<h3 id="heading-5">必装工具</h3>
+<ul>
+<li><strong><a href="https://github.com/SaKongA/EgoTools">EgoTools</a></strong>:一款配置工具,可以修改屏幕色彩文件,管理无线键盘连接,电池充电限制等.</li>
+</ul>
+<br>
+<br>
+<h2 id="heading-6">一些常用工具</h2>
+<h4 id="heading-7">基础办公</h4>
+<ul>
+<li><strong>office</strong>:office支持原生ARM</li>
+<li><strong>WPS Office</strong></li>
+</ul>
+<p>WPS也提供了原生ARM版本,虽然是内测版,但是也有很好的可用性.<br />
+以下两条链接都可以下载WPS<br />
+<a href="https://forum.wps.cn/topic/81703">【新品内测】原生速度，无缝兼容：WPS Office for Windows on ARM</a><br />
+<a href="https://apps.microsoft.com/detail/xpfm9b2w5gh3sk?hl=zh-CN&amp;gl=CN">微软商店 | WPS Office ARM版</a></p>
+<h4 id="heading-8">笔记,批注与阅读</h4>
+<ul>
+<li><strong>obsidian</strong>:一款闭源的markdown笔记软件.虽然是闭源,但是开放了扩展开发等技术细节,总体来说还是比较开放的.</li>
+<li><strong>Xournal++</strong>:一款pdf的批注,阅读软件,支持手写笔手写.</li>
+<li></li>
+</ul>
+<h4 id="ai">AI工具</h4>
+<ul>
+<li><strong>cherry studio</strong>:ai chat终端</li>
+<li><strong>codewhale</strong>:一款使用rust开发的ai代码工具,也可以当小号龙虾用:我为它编译了一份Windows on ARM版的:<br />
+<a href="https://github.com/sakuraflows/codewhale_winarm">codewhale_winarm</a></li>
+</ul>
+<h4 id="galgame">galgame相关工具(待补充)</h4>
+<br>
+<br>
+<h3 id="e-go-on-linux">E Go on Linux</h3>
+<p>本人没有使用过linux，以下内容均来源于他人，未经验证，请谨慎使用：</p>
+<ul>
+<li><a href="https://github.com/KawaiiHachimi/linux-gaokun-buildbot">https://github.com/KawaiiHachimi/linux-gaokun-buildbot</a></li>
+<li><a href="https://github.com/right-0903/linux-gaokun">https://github.com/right-0903/linux-gaokun</a></li>
+</ul>
+<h3 id="e-go-for-android">E Go for Android</h3>
+<p>没错，就在今年，matebook e go有了安卓系统。</p>
+<p><a href="https://github.com/vahiru/gaokun-android">https://github.com/vahiru/gaokun-android</a><br />
+这个项目为这台设备提供了可用的安卓支持，据说驱动适配还不错。</p>
+<p>可以参考这篇<a href="https://github.com/vahiru/gaokun-android/blob/main/docs/INSTALL.zh-CN.md">安装教程</a></p>
+<h3 id="heading-9">其它社区资源</h3>
+<ul>
+<li>酷安,搜索话题&quot;华为Matebook E Go&quot;,&ldquo;woa&quot;等</li>
+<li></li>
+<li><a href="https://windowsonarm.org/">Windows ARM Software &amp; News</a></li>
+</ul>
+]]></description>
+      <category>Improving</category>
+    </item>
+    <item>
+      <title>ARM下WSL2编译可运行waydroid的WSL2（ARM）内核</title>
+      <link>https://letmuts.github.io/post/compile-wsl2-kernel-for-waydroid-on-arm-wsl2/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/compile-wsl2-kernel-for-waydroid-on-arm-wsl2/</guid>
+      <pubDate>Wed, 06 May 2026 01:50:16 +0800</pubDate>
+      <description><![CDATA[<p>编译WSL2编译可运行waydroid的WSL2（ARM）内核</p>
+<!-- more -->
+<p>应该也适用于linux下编译可运行waydroid的WSL2（ARM）内核吧&hellip;</p>
+<p>假设你不想编译直接用的话，我的仓库里面有一份编译好的：<br />
+<a href="https://github.com/letmuts/wsl2-linuxkernel-arm-build/releases">https://github.com/letmuts/wsl2-linuxkernel-arm-build/releases</a></p>
+<p>背景介绍：<br />
+waydroid可以让linux运行安卓程序，但在运行waydroid必须要对内核进行配置。因此想要在WSL2上运行waydroid，就必须使用自己编译的内核和自己编译内核所对应的模块文件。</p>
+<p>linux kernel可以选择不同的发行版系统，我使用的是Ubuntu 24.04.</p>
+<h3 id="heading">构建环境：</h3>
+<p>CPU：高通8cX Gen3<br />
+编译系统环境：Windows 11 on Arm 25H2，WSL2，Ubuntu 24.04，kernel ver：6.18.3。<br />
+注意：本流程为原生ARM下的非交叉编译流程。</p>
+<p>编译内核的版本：<code>WSL2-Linux-Kernel-linux-msft-wsl-6.18.20.1</code><br />
+架构：ARM64</p>
+<h3 id="heading-1">构建流程</h3>
+<p><strong>注意：以下内容中的命令是以我的环境为例的，在实际使用的时候要视情况改下，比如目录名。</strong></p>
+<h5 id="1-">1 准备</h5>
+<p>配置好基础环境：<br />
+克隆此地址下的仓库：https://github.com/microsoft/WSL2-Linux-Kernel</p>
+<p>根据微软官方的指导，安装如下依赖：<br />
+<code>$ sudo apt install build-essential flex bison dwarves libssl-dev libelf-dev cpio qemu-utils</code></p>
+<p>调整相关配置:<br />
+正常编译WSL2的内核是可以跳过这步的，但运行waydroid必须要对内核进行配置。这里可以使用VS Code+wsl插件实现配置文件的可视化编辑。当然，也可以使用nano。（vim对我这个小白来说真是用不了一点。）<br />
+我的编译配置文件的路径是：<code>WSL2-Linux-Kernel-linux-msft-wsl-6.18.20.y/Microsoft/config-wsl-arm64</code>,</p>
+<p>修改配置及修改后的结果如下：</p>
+<pre><code>CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDER_DEVICES=&quot;binder,hwbinder,vndbinder&quot;
+</code></pre>
+<h5 id="2-">2 构建与编译</h5>
+<p>执行编译指令：<br />
+<code>cd WSL2-Linux-Kernel-linux-msft-wsl-6.18.20.1   # your source code path</code><br />
+<code>make ARCH=arm64 KCONFIG_CONFIG=Microsoft/config-wsl-arm64 -j$(nproc) &amp;&amp; make ARCH=arm64 INSTALL_MOD_PATH=&quot;$PWD/modules&quot; modules_install</code></p>
+<p>在编译过程中，可能会遇到如下提示：</p>
+<pre><code>* Restart config...
+*
+*
+* Android
+*
+Android Binder IPC Driver (ANDROID_BINDER_IPC) [Y/n/?] y
+Android Binderfs filesystem (ANDROID_BINDERFS) [N/y/?] (NEW)
+</code></pre>
+<p>建议选“y”</p>
+<p>大约一小时后会编译完成。</p>
+<p>在编译完成后，可以根据需要利用源代码中提供的脚本将模块打包为VHDX文件：<br />
+<code>sudo ./Microsoft/scripts/gen_modules_vhdx.sh &quot;$PWD/modules&quot; $(make -s kernelrelease) modules.vhdx</code></p>
+<h5 id="3-">3 导出文件</h5>
+<p>分别将如下两个文件导出</p>
+<ul>
+<li><code>arch/arm64/boot/Image</code></li>
+<li><code>modules.vhdx</code></li>
+</ul>
+<h5 id="4-">4 执行清理：</h5>
+<p><code>make clean</code><br />
+如果已经确定使用vhdx来加载模块，则可以执行官方指导中的<code>$ make clean &amp; rm -r “$PWD/modules”</code>,否则只执行make clean即可。</p>
+<h3 id="heading-2">使用方法</h3>
+<p>方法一：<br />
+“开始”——“WSL settings”——“开发者”，将自定义内核和自定义内核模块的路径设置为你存放导出的镜像文件和模块文件的路径。<br />
+卸载当前的linux子系统分发版，再重装分发版。或直接运行<code>wsl --install -d Ubuntu</code></p>
+<p>方法二：<br />
+修改 .wslconfig 文件（或使用 WSL 设置）。</p>
+<pre><code>[wsl2]
+kernel=&lt;your kernel path&gt;
+kernelModules=&lt; your vhdx path&gt;
+</code></pre>
+<p>详见：<a href="https://gist.github.com/onomatopellan/c5220c0efddaff69aaff77cca80b7b8e"> Waydroid in WSL2 with sound</a></p>
+<h3 id="x64">关于在x64设备上进行交叉编译：</h3>
+<pre><code>sudo apt install build-essential flex bison dwarves libssl-dev libelf-dev cpio qemu-utils
+
+sudo apt install gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+(下面一段是一条指令，全部复制进你的终端，然后执行)
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+     KCONFIG_CONFIG=Microsoft/config-wsl-arm64 -j$(nproc) &amp;&amp; \
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+     INSTALL_MOD_PATH=&quot;$PWD/modules&quot; modules_install
+
+</code></pre>
+<h3 id="heading-3">参考：</h3>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/693938916">Win11上配置Linux子系统+wsl-vscode</a></li>
+<li><a href="https://gdfr.dpdns.org/waydroid-guide/">025 完美避坑版：Windows 11 原生运行安卓 (Waydroid) 完整教程</a></li>
+<li><a href="https://elkeid-me.github.io/posts/waydroid-on-wsl2">Waydroid on WSL2</a></li>
+<li><a href="https://gist.github.com/onomatopellan/c5220c0efddaff69aaff77cca80b7b8e"> Waydroid in WSL2 with sound</a></li>
+</ul>
+]]></description>
+    </item>
+    <item>
+      <title>MateBook E Go 2023性能版防止长时间睡眠后进入休眠状态</title>
+      <link>https://letmuts.github.io/post/matebook-e-go-2023xing-neng-ban-fang-zhi-chang-shi-jian-shui-mian-hou-jin-ru-xiu-mian-zhuang-tai/</link>
+      <guid isPermaLink="true">https://letmuts.github.io/post/matebook-e-go-2023xing-neng-ban-fang-zhi-chang-shi-jian-shui-mian-hou-jin-ru-xiu-mian-zhuang-tai/</guid>
+      <pubDate>Wed, 06 May 2026 01:31:11 +0800</pubDate>
+      <description><![CDATA[<p>MateBook E Go 2023性能版防止长时间睡眠后进入休眠状态</p>
+<!-- more -->
+<h3 id="heading">方法一：修改注册表</h3>
+<p>这个方法笔者本人没有试过。</p>
+<p>按下Win+R键，输入 regedit 打开注册表编辑器。<br />
+导航到路径 HKEY_LOCAL_MACHINESYSTEMCurrentControlSetControlPower。<br />
+找到或创建 HibernateEnabled 和 HibernateEnabledDefault 把值设置为1。</p>
+<p>切到控制面板电源设置的界面，就会出现在多长时间后进入休眠的设置。调整这个时间就可以避免设备进入休眠状态了。</p>
+<h3 id="heading-1">方法二：调整电源策略</h3>
+<p>本方法不用修改注册表，且具有较大的灵活性，但配置略微复杂。</p>
+<h5 id="heading-2">基本要求</h5>
+<ul>
+<li>win11专业版（要求是专业版是因为要用到组策略，我的系统是25h2）</li>
+<li>PowerSettingsExplorer：一款电源策略控制软件</li>
+<li>关闭Device Guard等虚拟化安全选项</li>
+</ul>
+<h5 id="1-device-guard">1 检查睡眠状态以及Device Guard的开启情况</h5>
+<p>打开终端，输入<code>powercfg /a</code>，会显示如下类似的信息。</p>
+<pre><code>PS C:\Users\xxx&gt; powercfg /a
+此系统上有以下睡眠状态:
+    待机 (S0 低电量待机) 连接的网络
+    休眠
+    快速启动
+
+此系统上没有以下睡眠状态:
+    待机 (S1)
+        当支持 S0 低电量待机时，禁用此待机状态。
+
+    待机 (S2)
+        当支持 S0 低电量待机时，禁用此待机状态。
+
+    待机 (S3)  
+        当前Device Guard配置已禁用此待机状态。
+
+    混合睡眠
+        待机(S3)不可用。
+</code></pre>
+<p>关键在于“Device Guard”的启用无法让传统的S3睡眠方法启用，可能会影响电源策略的兼容性，因此想要调节电源策略并防止奇奇怪怪的bug发生的话，就必须先关闭Device Guard。（虽然这条并不是必选项，但是只要你搜索相关信息就会发现有很多关于S0、S3与Device Guard之间的纠缠不清的问题，我觉得关掉它是一个明智的选择。）</p>
+<p>Device Guard是一项基于虚拟化的安全功能。在骁龙设备中，虚拟化是默认开启的，我没有在我的matebookego的bios中找到开启或关闭虚拟化的选项。并且虚拟化还涉及x86-ARM转译功能，因此只能通过组策略的方法来关闭Device Guard。</p>
+<h5 id="2-device-guard">2 通过组策略关闭Device Guard</h5>
+<p>由于不确定Device Guard与windows安全中心中的“内核隔离”是否存在关联或冲突，所以我的选择是先关掉再说。</p>
+<p>打开设置——隐私和安全性——windows安全中心——设备安全性——内核隔离详细信息，关闭内存完整性和设备固件保护。</p>
+<p>右键点击“开始”——运行——输入gpedit.msc，打开本地组策略编辑器。<br />
+计算机配置——管理模板——系统——Device Guard——选中“基于虚拟化的安全”<br />
+点击左侧的“策略设置”，在弹出的界面中选择“已禁用”，其它选项保持默认不变，然后点击确定。</p>
+<p>重启设备。打开终端，输入<code>powercfg /a</code>，如果没有“当前Device Guard配置已禁用此待机状态。“字样，说明关闭成功了。</p>
+<h5 id="3-powersettingsexplorer">3 通过PowerSettingsExplorer调整电源策略</h5>
+<p>打开PowerSettingsExplorer.exe，调整以下选项：</p>
+<ul>
+<li>睡眠-在此时间后休眠：AC和DC全部调成0（AC代表接通电源，DC代表使用电池，0代表此项配置不启用）</li>
+</ul>
+<p>状态感知电源操作<br />
+配置解释：<br />
+我没有在网上找到详细的解释，说一下在拿自己设备调试时得出的理解。（系统事件也有相关记录）<br />
+待机预算百分比：意思是设备处于待机状态（也就是睡眠）时，单位时间内的耗电预算。一旦超出这个数字，就会刷新计数或在计数达到某个值后进入休眠，单位时间内耗电量没有超过预算的话，那么计数不会增加。在设备充电时，理论上电池电量只增不减，所以待机耗电百分比实际上是0.<br />
+备用预算刷新计数：待机预算耗尽后好像刷新的就是这个计数。当刷新次数大于这个计数时，电脑进入休眠状态。<br />
+备用预算刷新计时间隔：计算待机预算的单位时间</p>
+<p>说一下我的配置：</p>
+<ul>
+<li>备用预算刷新计时间隔：AC不变,DC调减到5400（也可以根据需要进行调减）</li>
+<li>待机预算百分比：都调高到5（也可以根据需要适当调高）</li>
+<li>备用预算刷新计数：AC调高到3，DC调高到5。</li>
+</ul>
+<p>以上配置调整完成后，点击”apply“，然后关闭软件，重启设备。</p>
+<p>完成。</p>
+<p>设置完成后小时耗电量大概在2-3%左右，如果不联网，前台没有窗口的话耗电还能更低，我的设备一套操作下来直到现在还没休过眠。</p>
+<p>调试技巧：<br />
+如果想弄清楚自己的设备为什么会莫名其妙休眠，可以这样做：<br />
+计算机管理——系统工具——事件查看器——windows日志——系统，按指定时间筛选出日志，然后导出为csv喂给ai。</p>
+]]></description>
+    </item>
+  </channel>
+</rss>
