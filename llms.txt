@@ -1,0 +1,22 @@
+# Letmut
+
+> Welcome to My Blog
+
+## 默认分类
+
+默认分类
+
+- [编译Codewhale的Windows on Arm（ARM64）版本](https://letmuts.github.io/post/vwEQ89/): 构建编译Codewhale的Windows on Arm版本的教程
+
+## 技术教程
+
+- [解决Rust Cargo:Missing manifest in toolchain xxx报错.](https://letmuts.github.io/post/6zuzrR/): 在执行cargo install时,有时会碰到Missing manifest in toolchain xxx的报错.本文提供修复这类错误的一个思路.
+
+## 其他文章
+
+- [A股交易的日内择时](https://letmuts.github.io/post/FMUCNa/): 前言 我个人习惯于基于日线而并非分时线进行是否交易的决策，但在具体的买入卖出的时间上，我认为日线或者日线的形态本身并不足以为我下单的时间提供足够的参考，所以就有了这篇文章。 本文旨在明确以下问题： 日内最低点大概率在哪里 受到A股T+1交易制度及各时段交易规则以及当日行情、情绪等因素的影响，日内分时线的波动有没有什么规律。 尝试从市场行为和博弈的角度解释这种&hellip;
+- [在Windows上入门Rust的第一步](https://letmuts.github.io/post/start-rust-on-windows/): 本文包含 如何在windows上安装rust 配置vscode+git+deepseek的全套运行开发环境 入门教程推荐。
+- [华为Matebook E Go （8cx Gen3）不完全使用教程（长期更新）](https://letmuts.github.io/post/matebookguide1/): 作为一台搭载骁龙8cx Gen3的二合一设备来说，它的性能即使放到现在来说也不算过时。又因为windows on arm的对ARM支持的不断改善（25H2已支持对部分AVX指令集的兼容），以及本身的特殊特性（ARM特有的超长续航、二合一触控手写），个人认为它在今天也具有非常好的可玩性和相当的实用性。 设备简评 已经购买的可以跳过不看。 简单来说，如果&hellip;
+- [ARM下WSL2编译可运行waydroid的WSL2（ARM）内核](https://letmuts.github.io/post/compile-wsl2-kernel-for-waydroid-on-arm-wsl2/): 编译WSL2编译可运行waydroid的WSL2（ARM）内核
+- [MateBook E Go 2023性能版防止长时间睡眠后进入休眠状态](https://letmuts.github.io/post/matebook-e-go-2023xing-neng-ban-fang-zhi-chang-shi-jian-shui-mian-hou-jin-ru-xiu-mian-zhuang-tai/): MateBook E Go 2023性能版防止长时间睡眠后进入休眠状态
+- [关于](https://letmuts.github.io/post/about/): 首先，要感谢Gridea Pro以及源项目 Gridea的创造者，是他们无私的贡献才能让无数人得以以近乎零门槛创建自己的博客；也让我省去了大量的构建与部署的时间。在此向他们以及所有开源者致敬。 关于我和我的博客 关于我&hellip;
